@@ -1,0 +1,38 @@
+name: Bug report
+description: curs3d crashed, gave a wrong verdict, or behaved badly
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: curs3d version
+      description: Output of `curs3d --version`
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      description: Distribution, kernel, CPU architecture (e.g. Ubuntu 24.04, x86_64)
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduce command
+      description: The `reproduce:` line from the report (it includes the seed), or the command you ran.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: Paste the report (or `--json`). Remove anything private.
+      render: text

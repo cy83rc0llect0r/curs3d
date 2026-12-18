@@ -1,0 +1,25 @@
+{
+  "name": "curs3d",
+  "version": "0.1.0",
+  "description": "Run any command under hostile but realistic conditions and report what broke.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amirreza.nazarizadeh/curs3d.git"
+  },
+  "homepage": "https://github.com/amirreza.nazarizadeh/curs3d#readme",
+  "bugs": "https://github.com/amirreza.nazarizadeh/curs3d/issues",
+  "keywords": ["chaos", "testing", "fault-injection", "reliability", "cli"],
+  "bin": {
+    "curs3d": "bin/curs3d.js"
+  },
+  "files": ["bin/", "install.js", "README.md", "LICENSE"],
+  "scripts": {
+    "postinstall": "node install.js"
+  },
+  "os": ["linux"],
+  "cpu": ["x64", "arm64"],
+  "engines": {
+    "node": ">=16"
+  }
+}

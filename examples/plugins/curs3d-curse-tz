@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""curs3d-curse-tz: an example plugin curse for curs3d.
+
+Protocol: see docs/plugins.md. Two calls:
+
+  curs3d-curse-tz info
+      prints {"name": ..., "description": ..., "protocol_version": 1}
+
+  curs3d-curse-tz run --dir <copy> --baseline <file.json> --timeout <secs> -- <command...>
+      runs the command inside the prepared copy with TZ set to
+      Pacific/Kiritimati (UTC+14, the first time zone to enter each day),
+      and prints {"status": "pass"|"fail"|"skipped", "evidence": [...]}.
+
+Programs that mishandle timezones usually crash or produce different output
+when the clock is a day ahead of UTC. This plugin fails the command if it
+exits non-zero while the baseline exited zero.
+
+Copy this file somewhere on PATH as `curs3d-curse-tz` and make it executable.
+"""
+
+import json
+import os
+import subprocess
+import sys
+
+PROTOCOL_VERSION = 1
+NAME = "tz"
+DESCRIPTION = "runs with TZ=Pacific/Kiritimati (UTC+14); fails if the command breaks"
+HOSTILE_TZ = "Pacific/Kiritimati"
+
+
+def cmd_info():
+    print(json.dumps({
+        "name": NAME,
+        "description": DESCRIPTION,
+        "protocol_version": PROTOCOL_VERSION,
+    }))
+    return 0
+
+
+def cmd_run(argv):
+    workdir = None
+    baseline_path = None
+    timeout = 30
+    command = []
+    i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a == "--dir":
+            workdir = argv[i + 1]; i += 2
+        elif a == "--baseline":
+            baseline_path = argv[i + 1]; i += 2
+        elif a == "--timeout":
+            timeout = int(argv[i + 1]); i += 2
+        elif a == "--":
+            command = argv[i + 1:]; break
+        else:
+            i += 1
+
+    if not workdir or not command:
+        print(json.dumps({
+            "status": "skipped",
+            "note": "internal: missing --dir or command",
+        }))
+        return 0
+
+    baseline_exit = 0
+    if baseline_path:
+        with open(baseline_path) as f:
+            baseline_exit = json.load(f).get("exit_code", 0) or 0
+
+    env = dict(os.environ)
+    env["TZ"] = HOSTILE_TZ
+    try:
+        proc = subprocess.run(
+            command,
+            cwd=workdir,
+            env=env,
+            stdin=subprocess.DEVNULL,
+            capture_output=True,
+            timeout=timeout,
+        )
+    except subprocess.TimeoutExpired:
+        print(json.dumps({
+            "status": "fail",
+            "evidence": [
+                f"the command hung with TZ={HOSTILE_TZ} past the {timeout}s timeout",
+            ],
+            "reproduce": f"TZ={HOSTILE_TZ} {' '.join(command)}",
+        }))
+        return 0
+
+    if baseline_exit == 0 and proc.returncode != 0:
+        stderr = proc.stderr.decode(errors="replace").strip()[-400:]
+        print(json.dumps({
+            "status": "fail",
+            "evidence": [
+                f"exits with code {proc.returncode} when TZ={HOSTILE_TZ} "
+                f"(baseline exits 0)",
+                f"stderr: {stderr}" if stderr else "",
+            ],
+            "reproduce": f"TZ={HOSTILE_TZ} {' '.join(command)}",
+        }))
+        return 0
+
+    print(json.dumps({"status": "pass"}))
+    return 0
+
+
+def main():
+    if len(sys.argv) >= 2 and sys.argv[1] == "info":
+        return cmd_info()
+    if len(sys.argv) >= 2 and sys.argv[1] == "run":
+        return cmd_run(sys.argv[2:])
+    print("usage: curs3d-curse-tz info | run --dir <dir> --baseline <f> --timeout <s> -- <command>",
+          file=sys.stderr)
+    return 64
+
+
+if __name__ == "__main__":
+    sys.exit(main())

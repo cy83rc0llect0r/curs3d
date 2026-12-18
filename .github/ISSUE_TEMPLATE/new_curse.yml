@@ -1,0 +1,34 @@
+name: New curse
+description: Propose a new way to break programs
+labels: [curse]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: Short, lowercase, e.g. `year2038`
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What does it do to the program?
+    validations:
+      required: true
+  - type: textarea
+    id: bug
+    attributes:
+      label: Which real bug does it catch?
+      description: A tiny program that breaks under this curse is perfect.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Built-in or plugin?
+      options:
+        - Built-in (needs no root, no network)
+        - Plugin
+        - Not sure
+    validations:
+      required: true

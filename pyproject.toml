@@ -1,0 +1,31 @@
+[build-system]
+requires = ["maturin>=1.5,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "curs3d"
+version = "0.1.0"
+description = "Run any command under hostile but realistic conditions and report what broke."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+keywords = ["chaos", "testing", "fault-injection", "reliability", "cli"]
+classifiers = [
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Rust",
+  "Topic :: Software Development :: Testing",
+]
+
+[project.urls]
+Homepage = "https://github.com/amirreza.nazarizadeh/curs3d"
+Repository = "https://github.com/amirreza.nazarizadeh/curs3d"
+Issues = "https://github.com/amirreza.nazarizadeh/curs3d/issues"
+Changelog = "https://github.com/amirreza.nazarizadeh/curs3d/blob/main/CHANGELOG.md"
+
+# Pure Rust binary: maturin wraps it into a platform wheel that installs a
+# `curs3d` executable. No Python code involved.
+[tool.maturin]
+bindings = "bin"

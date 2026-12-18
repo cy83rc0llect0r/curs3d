@@ -1,0 +1,103 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    name: test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+      - name: Format
+        run: cargo fmt --all --check
+      - name: Clippy
+        run: cargo clippy --all-targets -- -D warnings
+      - name: Test
+        run: cargo test
+      - name: Build release binary
+        run: cargo build --release
+      - name: --help states it is not a security sandbox
+        run: ./target/release/curs3d --help | grep -q "NOT a security sandbox"
+      - name: curs3d survives its own pipe and no-tty curses
+        run: |
+          tmp=$(mktemp -d)
+          cd "$tmp"
+          "$GITHUB_WORKSPACE/target/release/curs3d" --curse pipe --curse no-tty --seed 1 -- "$GITHUB_WORKSPACE/target/release/curs3d" list
+      - name: Example todo.py must fail kill and twins
+        run: |
+          tmp=$(mktemp -d)
+          cp examples/todo.py "$tmp/"
+          cd "$tmp" && echo '[]' > tasks.json
+          set +e
+          "$GITHUB_WORKSPACE/target/release/curs3d" --timeout 60 --seed 7 -- python3 todo.py add milk
+          rc=$?
+          set -e
+          test "$rc" -eq 1
+      - name: Example todo_fixed.py must pass everything
+        run: |
+          tmp=$(mktemp -d)
+          cp examples/todo_fixed.py "$tmp/"
+          cd "$tmp" && echo '[]' > tasks.json
+          "$GITHUB_WORKSPACE/target/release/curs3d" --timeout 60 --seed 7 -- python3 todo_fixed.py add milk
+
+  msrv:
+    name: minimum supported Rust version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read rust-version from Cargo.toml
+        id: msrv
+        run: echo "version=$(grep -m1 '^rust-version' Cargo.toml | cut -d'"' -f2)" >> "$GITHUB_OUTPUT"
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ steps.msrv.outputs.version }}
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --locked
+
+  packaging:
+    name: packaging (crate, wheel, deb, npm)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: cargo package
+        run: cargo package --locked
+      - name: Build wheel and smoke-test it
+        run: |
+          python3 -m venv .venv-build
+          .venv-build/bin/pip install maturin
+          .venv-build/bin/maturin build --release --out wheels
+          python3 -m venv .venv-test
+          .venv-test/bin/pip install wheels/*.whl
+          .venv-test/bin/curs3d --version
+      - name: Build .deb and smoke-test it
+        run: |
+          cargo install cargo-deb --locked
+          cargo deb
+          sudo dpkg -i target/debian/*.deb
+          curs3d --version
+          dpkg -s curs3d | grep -q '^Package: curs3d'
+      - name: npm pack
+        run: |
+          cp README.md LICENSE npm/
+          cd npm && npm pack --dry-run
+      - name: install.sh syntax
+        run: sh -n install.sh

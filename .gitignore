@@ -1,0 +1,10 @@
+/target
+/dist
+/wheels
+.venv*/
+__pycache__/
+*.pyc
+npm/bin/curs3d
+npm/README.md
+npm/LICENSE
+npm/*.tgz

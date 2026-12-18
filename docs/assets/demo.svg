@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 976 618" width="976" height="618" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13">
+<rect width="976" height="618" rx="14" fill="#140d22"/>
+<rect width="976" height="38" rx="14" fill="#1f1433"/><rect y="24" width="976" height="14" fill="#1f1433"/>
+<circle cx="24" cy="19" r="6" fill="#ff5f56"/><circle cx="44" cy="19" r="6" fill="#ffbd2e"/><circle cx="64" cy="19" r="6" fill="#27c93f"/>
+<text x="488.0" y="23" fill="#8b83a3" text-anchor="middle">curs3d</text>
+<text x="28" y="62" fill="#e8e0ff" xml:space="preserve"><tspan fill="#c9a6ff">$</tspan> curs3d -- python3 todo.py add "buy milk"</text>
+<text x="28" y="88.6" xml:space="preserve"><tspan fill="#e8e0ff" font-weight="bold" text-decoration="underline">curs3d</tspan></text>
+<text x="28" y="107.6" xml:space="preserve"><tspan fill="#e8e0ff">command:  python3 todo.py add milk</tspan></text>
+<text x="28" y="126.6" xml:space="preserve"><tspan fill="#e8e0ff">seed:     7  (reproduce any failure with this seed)</tspan></text>
+<text x="28" y="145.6" xml:space="preserve"></text>
+<text x="28" y="164.6" xml:space="preserve"><tspan fill="#e8e0ff">  </tspan><tspan fill="#ff6b8b" font-weight="bold">FAIL</tspan><tspan fill="#e8e0ff"> </tspan><tspan fill="#e8e0ff" font-weight="bold">kill</tspan></text>
+<text x="28" y="183.6" xml:space="preserve"><tspan fill="#e8e0ff">          </tspan><tspan fill="#8b83a3">SIGKILL/SIGINT mid-write, many trials; fails on empty/truncated/unparseable files</tspan></text>
+<text x="28" y="202.6" xml:space="preserve"><tspan fill="#e8e0ff">          </tspan><tspan fill="#ff6b8b" font-weight="bold">evidence:</tspan><tspan fill="#e8e0ff"> trial 1: tasks.json — left empty (0 bytes; baseline ends with 50 bytes) [killed by SIGKILL after …</tspan></text>
+<text x="28" y="221.6" xml:space="preserve"><tspan fill="#e8e0ff">          </tspan><tspan fill="#7dd3fc">reproduce:</tspan><tspan fill="#e8e0ff"> curs3d --seed 7 --trials 30 --curse kill -- python3 todo.py add milk  (failure hit on trial 1, s…</tspan></text>
+<text x="28" y="240.6" xml:space="preserve"></text>
+<text x="28" y="259.6" xml:space="preserve"><tspan fill="#e8e0ff">  </tspan><tspan fill="#7ee787">pass</tspan><tspan fill="#e8e0ff"> </tspan><tspan fill="#e8e0ff" font-weight="bold">names</tspan></text>
+<text x="28" y="278.6" xml:space="preserve"><tspan fill="#e8e0ff">          </tspan><tspan fill="#8b83a3">runs in a path with spaces/Persian chars and renames file args to hostile names</tspan></text>
+<text x="28" y="297.6" xml:space="preserve"></text>
+<text x="28" y="316.6" xml:space="preserve"><tspan fill="#e8e0ff">  </tspan><tspan fill="#7ee787">pass</tspan><tspan fill="#e8e0ff"> </tspan><tspan fill="#e8e0ff" font-weight="bold">pipe</tspan></text>
+<text x="28" y="335.6" xml:space="preserve"><tspan fill="#e8e0ff">          </tspan><tspan fill="#8b83a3">closes stdout early like `head`; fails on panics or tracebacks</tspan></text>
+<text x="28" y="354.6" xml:space="preserve"></text>
+<text x="28" y="373.6" xml:space="preserve"><tspan fill="#e8e0ff">  </tspan><tspan fill="#7ee787">pass</tspan><tspan fill="#e8e0ff"> </tspan><tspan fill="#e8e0ff" font-weight="bold">no-tty</tspan></text>
+<text x="28" y="392.6" xml:space="preserve"><tspan fill="#e8e0ff">          </tspan><tspan fill="#8b83a3">no terminal, stdin closed, minimal env (like cron); fails if it hangs</tspan></text>
+<text x="28" y="411.6" xml:space="preserve"></text>
+<text x="28" y="430.6" xml:space="preserve"><tspan fill="#e8e0ff">  </tspan><tspan fill="#ff6b8b" font-weight="bold">FAIL</tspan><tspan fill="#e8e0ff"> </tspan><tspan fill="#e8e0ff" font-weight="bold">twins</tspan></text>
+<text x="28" y="449.6" xml:space="preserve"><tspan fill="#e8e0ff">          </tspan><tspan fill="#8b83a3">two copies at once in the same directory; fails on corrupted files or lost updates</tspan></text>
+<text x="28" y="468.6" xml:space="preserve"><tspan fill="#e8e0ff">          </tspan><tspan fill="#ff6b8b" font-weight="bold">evidence:</tspan><tspan fill="#e8e0ff"> two concurrent runs (exit codes Some(0) and Some(0)) left the shared files in a worse state than …</tspan></text>
+<text x="28" y="487.6" xml:space="preserve"><tspan fill="#e8e0ff">          </tspan><tspan fill="#ff6b8b" font-weight="bold">evidence:</tspan><tspan fill="#e8e0ff"> tasks.json — lost update: after two concurrent runs it is 50 bytes (sha256 c89162ac…) but after t…</tspan></text>
+<text x="28" y="506.6" xml:space="preserve"><tspan fill="#e8e0ff">          </tspan><tspan fill="#7dd3fc">reproduce:</tspan><tspan fill="#e8e0ff"> curs3d --seed 7 --curse twins -- python3 todo.py add milk  (two copies started at the same insta…</tspan></text>
+<text x="28" y="525.6" xml:space="preserve"></text>
+<text x="28" y="544.6" xml:space="preserve"><tspan fill="#e8e0ff" font-weight="bold">summary</tspan><tspan fill="#e8e0ff"> 3/5 curses survived (2 failed, 0 skipped) — survival score 60%</tspan></text>
+<text x="28" y="563.6" xml:space="preserve"><tspan fill="#ff6b8b">some curses found real problems — see evidence above</tspan></text>
+</svg>
