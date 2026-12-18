@@ -1,7 +1,9 @@
 name: Release
 
-# Push a tag like v0.1.0 to release. A tag with a dash (v0.1.0-rc1) creates a
-# GitHub pre-release only: nothing is published to crates.io, PyPI or npm.
+# Push a tag like v0.1.0. This builds the Linux binaries and .deb files and
+# attaches them to a GitHub Release. It needs no secrets.
+# A tag with a dash (v0.1.0-rc1) creates a GitHub pre-release.
+# crates.io, PyPI and npm are published by hand (see CONTRIBUTING.md).
 
 on:
   push:
@@ -101,90 +103,3 @@ jobs:
           if [ "${{ needs.check.outputs.prerelease }}" = "true" ]; then flags="--prerelease"; fi
           gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" \
             --title "$GITHUB_REF_NAME" --generate-notes $flags
-
-  publish-crates:
-    needs: [check, github-release]
-    if: needs.check.outputs.prerelease == 'false'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-      - run: cargo publish --locked
-        env:
-          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
-
-  pypi-build:
-    needs: check
-    if: needs.check.outputs.prerelease == 'false'
-    runs-on: ${{ matrix.os }}
-    strategy:
-      matrix:
-        include:
-          - os: ubuntu-22.04
-            target: x86_64
-          - os: ubuntu-22.04-arm
-            target: aarch64
-    steps:
-      - uses: actions/checkout@v4
-      - name: Build wheel
-        uses: PyO3/maturin-action@v1
-        with:
-          target: ${{ matrix.target }}
-          manylinux: auto
-          args: --release --out dist
-      - uses: actions/upload-artifact@v4
-        with:
-          name: wheel-${{ matrix.target }}
-          path: dist
-
-  pypi-sdist:
-    needs: check
-    if: needs.check.outputs.prerelease == 'false'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Build sdist
-        uses: PyO3/maturin-action@v1
-        with:
-          command: sdist
-          args: --out dist
-      - uses: actions/upload-artifact@v4
-        with:
-          name: sdist
-          path: dist
-
-  publish-pypi:
-    needs: [check, github-release, pypi-build, pypi-sdist]
-    if: needs.check.outputs.prerelease == 'false'
-    runs-on: ubuntu-latest
-    environment: pypi
-    permissions:
-      id-token: write # PyPI trusted publishing (no API token needed)
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: "{wheel-*,sdist}"
-          path: dist
-          merge-multiple: true
-      - uses: pypa/gh-action-pypi-publish@release/v1
-
-  publish-npm:
-    needs: [check, github-release]
-    if: needs.check.outputs.prerelease == 'false'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write # npm provenance
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          registry-url: https://registry.npmjs.org
-      - name: Publish
-        run: |
-          cp README.md LICENSE npm/
-          cd npm
-          npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

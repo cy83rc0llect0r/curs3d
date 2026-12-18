@@ -6,7 +6,7 @@ reports that include the seed and the reproduce command curs3d printed.
 ## Setup
 
 ```bash
-git clone https://github.com/amirreza.nazarizadeh/curs3d
+git clone https://github.com/amirreza-n/curs3d
 cd curs3d
 cargo test
 ```
@@ -56,12 +56,24 @@ an executable named `curs3d-curse-<name>`. The protocol is in
 
 1. Bump the version in `Cargo.toml`, `pyproject.toml` and `npm/package.json`
    (they must match; the release workflow checks this).
-2. Update `CHANGELOG.md`.
-3. Push a pre-release tag first, e.g. `v0.1.1-rc1`. It builds everything and
-   creates a GitHub pre-release, but publishes nothing to crates.io, PyPI or
-   npm.
-4. Check the artifacts, then push `v0.1.1`.
+2. Update `CHANGELOG.md`, commit, push, and wait for CI to be green.
+3. Tag and push. Use a pre-release tag first (`v0.1.1-rc1`) to test the
+   build; it only creates a GitHub pre-release.
 
-Required setup: the `CARGO_REGISTRY_TOKEN` and `NPM_TOKEN` repository
-secrets, and a PyPI trusted publisher for the `curs3d` project (workflow
-`release.yml`, environment `pypi`).
+   ```bash
+   git tag v0.1.1 && git push origin v0.1.1
+   ```
+
+   The Release workflow attaches the tarballs, checksums and `.deb` files to
+   the GitHub Release. It needs no secrets.
+4. When the Release has its files, publish to the registries from your own
+   machine:
+
+   ```bash
+   cargo publish                      # crates.io (after `cargo login`)
+   maturin publish                    # PyPI (token as __token__)
+   cp README.md LICENSE npm/ && cd npm && npm publish --access public
+   ```
+
+   Publish npm last: its installer downloads the binary from the GitHub
+   Release.
