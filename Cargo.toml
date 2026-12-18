@@ -24,7 +24,7 @@ walkdir = "2"
 sha2 = "0.10"
 libc = "0.2"
 owo-colors = { version = "4", features = ["supports-colors"] }
-toml = "0.8"
+toml = "1.2"
 serde_yaml = "0.9"
 
 [dev-dependencies]
