@@ -5,10 +5,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/amirreza.nazarizadeh/curs3d.git"
+    "url": "git+https://github.com/cy83rc0llect0r/curs3d.git"
   },
-  "homepage": "https://github.com/amirreza.nazarizadeh/curs3d#readme",
-  "bugs": "https://github.com/amirreza.nazarizadeh/curs3d/issues",
+  "homepage": "https://github.com/cy83rc0llect0r/curs3d#readme",
+  "bugs": "https://github.com/cy83rc0llect0r/curs3d/issues",
   "keywords": ["chaos", "testing", "fault-injection", "reliability", "cli"],
   "bin": {
     "curs3d": "bin/curs3d.js"

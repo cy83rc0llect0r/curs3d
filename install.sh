@@ -2,14 +2,14 @@
 # curs3d installer: downloads the release binary for this machine, checks its
 # SHA-256 and installs it. Linux only (x86_64, aarch64).
 #
-#   curl -fsSL https://raw.githubusercontent.com/amirreza.nazarizadeh/curs3d/main/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/cy83rc0llect0r/curs3d/main/install.sh | sh
 #
 # Options (environment variables):
 #   CURS3D_VERSION  version to install, e.g. 0.1.0 (default: latest release)
 #   CURS3D_BIN_DIR  install directory (default: ~/.local/bin)
 set -eu
 
-REPO="amirreza.nazarizadeh/curs3d"
+REPO="cy83rc0llect0r/curs3d"
 BIN_DIR="${CURS3D_BIN_DIR:-$HOME/.local/bin}"
 
 say() { printf 'curs3d-install: %s\n' "$*"; }

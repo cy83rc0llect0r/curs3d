@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/amirreza.nazarizadeh/curs3d/main/docs/assets/logo.svg" alt="curs3d logo" width="120">
+<img src="https://raw.githubusercontent.com/cy83rc0llect0r/curs3d/main/docs/assets/logo.svg" alt="curs3d logo" width="120">
 
 # curs3d
 
@@ -16,7 +16,7 @@
 
 **[Why?](#-why)** · **[Features](#-features)** · **[Quick start](#-quick-start)** · **[Install](#-install)** · **[Usage](#-usage)** · **[Plugins](#plugins)** · **[Limitations](#-limitations)** · **[Development](#-development)**
 
-<img src="https://raw.githubusercontent.com/amirreza.nazarizadeh/curs3d/main/docs/assets/demo.svg" alt="curs3d finding a lost update and a half-written file in a todo app" width="760">
+<img src="https://raw.githubusercontent.com/cy83rc0llect0r/curs3d/main/docs/assets/demo.svg" alt="curs3d finding a lost update and a half-written file in a todo app" width="760">
 
 </div>
 
@@ -71,9 +71,9 @@ curs3d -- python3 todo_fixed.py add milk    # passes everything
 | **Cargo** | `cargo install curs3d` |
 | **pip / pipx** | `pipx install curs3d` or `pip install curs3d` |
 | **npm** | `npm install -g curs3d` |
-| **Shell script** | `curl -fsSL https://raw.githubusercontent.com/amirreza.nazarizadeh/curs3d/main/install.sh \| sh` |
-| **Debian / Ubuntu** | download the `.deb` from [Releases](https://github.com/amirreza.nazarizadeh/curs3d/releases), see below |
-| **From source** | `git clone https://github.com/amirreza.nazarizadeh/curs3d && cd curs3d && cargo install --path .` |
+| **Shell script** | `curl -fsSL https://raw.githubusercontent.com/cy83rc0llect0r/curs3d/main/install.sh \| sh` |
+| **Debian / Ubuntu** | download the `.deb` from [Releases](https://github.com/cy83rc0llect0r/curs3d/releases), see below |
+| **From source** | `git clone https://github.com/cy83rc0llect0r/curs3d && cd curs3d && cargo install --path .` |
 
 ```bash
 # .deb (amd64 or arm64)

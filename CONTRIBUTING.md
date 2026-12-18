@@ -6,7 +6,7 @@ reports that include the seed and the reproduce command curs3d printed.
 ## Setup
 
 ```bash
-git clone https://github.com/amirreza-n/curs3d
+git clone https://github.com/cy83rc0llect0r/curs3d
 cd curs3d
 cargo test
 ```

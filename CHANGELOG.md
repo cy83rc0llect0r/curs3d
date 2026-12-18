@@ -21,4 +21,4 @@ First release.
 - Packaging: crates.io, PyPI (wheel), npm, `.deb`, release tarballs and an
   `install.sh` script.
 
-[0.1.0]: https://github.com/amirreza.nazarizadeh/curs3d/releases/tag/v0.1.0
+[0.1.0]: https://github.com/cy83rc0llect0r/curs3d/releases/tag/v0.1.0

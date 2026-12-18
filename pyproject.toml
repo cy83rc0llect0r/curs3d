@@ -20,10 +20,10 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/amirreza.nazarizadeh/curs3d"
-Repository = "https://github.com/amirreza.nazarizadeh/curs3d"
-Issues = "https://github.com/amirreza.nazarizadeh/curs3d/issues"
-Changelog = "https://github.com/amirreza.nazarizadeh/curs3d/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/cy83rc0llect0r/curs3d"
+Repository = "https://github.com/cy83rc0llect0r/curs3d"
+Issues = "https://github.com/cy83rc0llect0r/curs3d/issues"
+Changelog = "https://github.com/cy83rc0llect0r/curs3d/blob/main/CHANGELOG.md"
 
 # Pure Rust binary: maturin wraps it into a platform wheel that installs a
 # `curs3d` executable. No Python code involved.

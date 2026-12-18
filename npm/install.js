@@ -12,7 +12,7 @@ const crypto = require("crypto");
 const { execFileSync } = require("child_process");
 
 const pkg = require("./package.json");
-const REPO = "amirreza.nazarizadeh/curs3d";
+const REPO = "cy83rc0llect0r/curs3d";
 
 const TARGETS = {
   "linux-x64": "x86_64-unknown-linux-gnu",
