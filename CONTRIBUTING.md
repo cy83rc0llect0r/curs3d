@@ -66,12 +66,13 @@ an executable named `curs3d-curse-<name>`. The protocol is in
 
    The Release workflow attaches the tarballs, checksums and `.deb` files to
    the GitHub Release. It needs no secrets.
-4. When the Release has its files, publish to the registries from your own
-   machine:
+4. PyPI publishes by itself: the `PyPI` workflow runs on the same tag and
+   uses trusted publishing (no secret). Run it by hand from the Actions tab
+   (`workflow_dispatch`) to test the build without publishing.
+5. crates.io and npm are published from your own machine:
 
    ```bash
-   cargo publish                      # crates.io (after `cargo login`)
-   maturin publish                    # PyPI (token as __token__)
+   cargo publish                                      # after `cargo login`
    cp README.md LICENSE npm/ && cd npm && npm publish --access public
    ```
 
